@@ -28,6 +28,10 @@ def compose_excuse() -> str:
     excuse = " ".join(EXCUSE.split())
     if not excuse:
         raise ValueError("excuse must not be empty")
+    # It is an excuse sent to the people who waited, so it must open
+    # with the apology and name the call it missed.
+    if not excuse.startswith("Sorry I missed 9"):
+        raise ValueError("excuse must apologise for missing the 9 AM call")
     if len(excuse) > MAX_CHARACTERS:
         raise ValueError(
             f"excuse is {len(excuse)} characters, "
